@@ -34,6 +34,7 @@ No chunking, no retrieval, no second pass, no automatic retries. One request, a 
 
 | Recorded run | Records | Steps | Prompt tokens (reported by the API) | Completion tokens | POST body |
 |---|---:|---:|---:|---:|---:|
+| **`twins3-en`** (point of divergence, English) | 90 | 8,701 | **1,730,707** | 42,966 (39,494 reasoning) | 6.5 MB |
 | `twins1` (failure map) | 90 | 8,701 | **1,730,840** | 62,804 | 6.5 MB |
 | `twins2` (point of divergence) | 90 | 8,701 | **1,730,934** | 57,235 (53,020 reasoning) | 6.5 MB |
 
@@ -66,23 +67,26 @@ Corpus: 45 twin pairs (90 runs, 8,701 steps, about 1.8M estimated tokens): the s
 
 | Run | Question | Types found | Quotes verified | Notes |
 |---|---|---:|---:|---|
-| `twins1` | Most frequent behavioral error types separating failed from successful attempts | 8 | **26 / 26 (100%)** | Types are real but nearly generic: the largest success-vs-fail gap for any type is 11 percentage points. Both groups show the same habits. |
-| `twins2` | Point of divergence inside each pair | 8 | **55 / 62 (88.7%)** | 7 quotes did not match the cited step literally and are reported as `not_found`. |
+| **`twins3-en`** (flagship) | Point of divergence inside each pair; English question, English answer | 8 | **48 / 52 (92.3%)** | 4 quote checks failed, all mis-cited references (see limitations). |
+| `twins2` | Same question in Russian (Russian-language answer) | 8 | 55 / 62 (88.7%) | History. 7 quote checks failed. |
+| `twins1` | Most frequent behavioral error types separating failed from successful attempts | 8 | 26 / 26 (100%) | History. Types are real but nearly generic: the largest success-vs-fail gap for any type is 11 percentage points. |
 
-The 8 divergence types of `twins2` (`results/twins2/`; each lists the failed runs and quotes from both attempts of the pair):
+The 8 divergence types of `twins3-en` (`results/twins3-en/`; each type: 4 of 45 failed attempts, 0 of 45 resolved ones; evidence quotes both attempts of a pair):
 
-| # | Divergence type | Pairs | Quotes verified |
+| # | Divergence type | Failed runs | Quotes verified |
 |--:|---|--:|--:|
-| 1 | Fix applied to only one of two symmetric code paths | 4 | 8/8 |
-| 2 | Retry loop of the same failing command | 4 | 5/6 |
-| 3 | Finishing without running the relevant test | 5 | 9/10 |
-| 4 | Editing a shared component instead of the local branch | 4 | 7/8 |
-| 5 | Wrong layer or abstraction for the fix | 4 | 8/8 |
-| 6 | Fix too narrow, fitted to the example in the issue | 5 | 9/10 |
-| 7 | Revert and retry of the same solution without a new hypothesis | 4 | 4/6 |
-| 8 | Run ended without a final patch | 4 | 5/6 |
+| 1 | One-site fix leaves a parallel call path on the old value | 4 | 6/6 |
+| 2 | Reused constructor/helper whose contract only holds for the reported input | 4 | 6/6 |
+| 3 | Bypassed or loosened the failing value instead of normalizing the operands | 4 | 7/8 |
+| 4 | Edits spread into shared infrastructure beyond the reported module | 4 | 6/6 |
+| 5 | Degenerate repetition of an unparseable tool call | 4 | 5/5 |
+| 6 | Submitted after a smoke test or an abandoned build | 4 | 3/5 |
+| 7 | Patched the caller instead of the shared mutating component | 4 | 7/8 |
+| 8 | Submitted patch.txt with unrelated environment-compatibility edits | 4 | 8/8 |
 
-Iteration history is in `results/attempts.csv`: the first question (`v1`, `v2`) produced generic habits, `twins1` showed those habits do not separate the groups, and `twins2` changed the question to the divergence point, which is the question a whole-corpus read is built for.
+The Russian-language `twins2` run found a similar set (results/twins2/, English names in `names_en.json`).
+
+Iteration history is in `results/attempts.csv`: the first question (`v1`, `v2`) produced generic habits, `twins1` showed those habits do not separate the groups, and `twins2` changed the question to the divergence point, which is the question a whole-corpus read is built for. `twins3-en` repeated it with an English question and answer; its first attempt (`twins3-en-prose`) omitted the JSON schema, Savant answered in prose and the verifier could not parse it, so it is recorded as a failed iteration and its files are not included.
 
 A third recorded run, `results/ple-field/`, applied the same pipeline to a different kind of corpus (public notebooks of a Kaggle agent-benchmark competition, 442,974 prompt tokens, 39 of 40 quotes confirmed by direct check). Only its shield report, usage and verification summary are included; the analysis text itself is not published.
 
@@ -90,12 +94,12 @@ A third recorded run, `results/ple-field/`, applied the same pipeline to a diffe
 
 - **One dataset, one run each.** 45 pairs of SWE-bench Verified from one public dataset. No repeats, so we cannot give a variance. A live re-run will not return identical types.
 - **The verifier proves quotes, not conclusions.** A verified quote shows the model did not invent text. It does not prove the type name is the right explanation. Whether the failed attempt really diverged *there* is for a human reader.
-- **"Only in failed attempts" is partly by construction.** In `twins2` the listed run ids are the failed attempts of the pairs, so all 8 types appear on the failed side; the evidence for each type also quotes the successful twin so you can see what it did differently.
-- **88.7% is not 100%.** Seven quote checks in `twins2` failed (six distinct quotes, one cited twice). Checked against the corpus afterwards: for 3 of them the text exists in the adjacent step (off by one) and for 3 in a different run, so these are mis-cited references, one quote exists nowhere in the corpus. They are flagged, never silently accepted.
-- **Types are narrow.** Each `twins2` type covers 4-5 pairs of 45; the map is a lead list for review, not a complete taxonomy of failures.
+- **"Only in failed attempts" is partly by construction.** In `twins3-en` and `twins2` the listed run ids are the failed attempts of the pairs, so all 8 types appear on the failed side; the evidence for each type also quotes the successful twin so you can see what it did differently.
+- **92.3% is not 100%.** Four quote checks in `twins3-en` failed; checked against the corpus afterwards, all four quotes exist in the corpus but not in the cited step: one is in the adjacent step (`T0003.s69` vs `s70`), one two steps away (`T0032.s16` vs `s14`/`s15`), two elsewhere in the same run (`T0053.s7` vs `s12`, `T0070.s135` vs `s75`/`s77`). None is invented; they are mis-cited step numbers. In `twins2`, 7 checks failed (3 adjacent step, 3 other run, 1 nowhere). Failed checks are flagged, never silently accepted.
+- **Types are narrow.** Each type covers 4-5 pairs of 45; the map is a lead list for review, not a complete taxonomy of failures.
 - **Completeness is not checked.** The tool verifies what the model cites, not what it missed.
 - **No RAG baseline** was run; the comparison to chunking is an argument, not a measurement.
-- **Language of the recorded runs.** The prompts of the recorded runs were written in Russian and asked for Russian conclusions, so `answer.md`, `report.md` and `verified.json` contain Russian type names and explanations (quotes stay in the source language). The exact prompts are kept in `results/*/question.ru.md`. `auditor/question_*.md` are English translations of the same questions; English type names for the recorded runs are in `results/*/names_en.json`.
+- **Language of the older runs.** `twins1` and `twins2` were asked in Russian and answered in Russian (`results/*/question.ru.md`; English names in `names_en.json`). The flagship `twins3-en` is fully English. `auditor/question_diverge.md` is the exact `twins3-en` question.
 - The corpus is capped at 120,000 characters per run and about 1.8M tokens; very long trajectories are skipped, which biases toward shorter runs.
 - Linux only (uses `fcntl`, `SIGALRM`).
 
@@ -109,7 +113,7 @@ Python 3.10+. The demo and the auditor itself use only the standard library. `de
 ./demo/run_demo.sh
 ```
 
-It replays both recorded Savant runs from `results/`: for each recorded quote it looks the quote up in the cited step text (`results/*/cited_steps.json`, cut from the exact corpus the model read; corpus SHA-256 `1b182c26...` is recorded in `usage.json`), recomputes the verdict independently, and compares it with the recorded one. It then corrupts one quote to show the checker rejects it, and prints the shield report.
+It replays the recorded Savant runs (`twins3-en` first, then `twins2`, `twins1`) from `results/`: for each recorded quote it looks the quote up in the cited step text (`results/*/cited_steps.json`, cut from the exact corpus the model read; corpus SHA-256 `1b182c26...` is recorded in `usage.json`), recomputes the verdict independently, and compares it with the recorded one. It then corrupts one quote to show the checker rejects it, and prints the shield report.
 
 ### Live run (needs a SubQ key)
 
@@ -150,4 +154,4 @@ tests/      pytest suite
 
 ## License
 
-MIT. The trajectory dataset used in the recorded runs is MIT-licensed by its authors; it is not redistributed here beyond the 82 short cited step texts needed to re-check the quotes.
+MIT. The trajectory dataset used in the recorded runs is MIT-licensed by its authors; it is not redistributed here beyond the short cited step texts needed to re-check the quotes.
