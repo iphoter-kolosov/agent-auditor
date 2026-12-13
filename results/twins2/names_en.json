@@ -1,0 +1,10 @@
+[
+ "Fix applied to only one of two symmetric code paths",
+ "Retry loop of the same failing command",
+ "Finishing without running the relevant test",
+ "Editing a shared component instead of the local branch",
+ "Wrong layer or abstraction for the fix",
+ "Fix too narrow, fitted to the example in the issue",
+ "Revert and retry of the same solution without a new hypothesis",
+ "Run ended without a final patch"
+]

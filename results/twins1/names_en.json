@@ -1,0 +1,10 @@
+[
+ "Environment repair by installing packages instead of analyzing the task",
+ "Pinning scientific-library versions after C-extension ABI incompatibility",
+ "Rebuilding old C extensions from source and retrying after compile errors",
+ "Compatibility edits for old Python, some leak into the final patch",
+ "Reverting its own edit and repeating the same cycle",
+ "Running pytest when no runner is installed",
+ "Test failures are not analyzed before committing the patch",
+ "Checking behavior against an externally installed package version instead of the /testbed code"
+]

@@ -1,0 +1,30 @@
+{
+  "layer_a": {
+    "private_key": 0,
+    "github_pat": 0,
+    "telegram": 0,
+    "api_key": 0,
+    "github": 0,
+    "slack": 0,
+    "aws": 0,
+    "google": 0,
+    "assignment": 0,
+    "email": 0,
+    "phone": 21
+  },
+  "rescan": 0,
+  "layer_b": {
+    "initial": 105,
+    "counts": {
+      "Secret Keyword": 6,
+      "Base64 High Entropy String": 15,
+      "Hex High Entropy String": 22,
+      "bare Base64 High Entropy String": 25,
+      "bare Hex High Entropy String": 37
+    },
+    "rescan": 0
+  },
+  "status": "passed",
+  "pack_sha256": "49fb425de721800109d432aec7261fe1e639aa7c0848420058ff8600e6857db1",
+  "manifest_sha256": "8a26b0048c85e8cbede8c239f86e64012d5e7d7aadb116ee25343ed5073a1f36"
+}

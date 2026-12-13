@@ -1,0 +1,18 @@
+{
+  "model": "subq-savant-1.4",
+  "records": 90,
+  "estimated_prompt_tokens": 1806909,
+  "pack_sha256": "1b182c2690b112e6dfdf3cdf30340d0cca14f2a951859b0b6e8a62fab01ea771",
+  "answer_sha256": "b955e6ec0486885b37acd7c366564b2a40c1243077b47da6230acc2c1848a29f",
+  "usage": {
+    "prompt_tokens": 1730840,
+    "completion_tokens": 62804,
+    "total_tokens": 1793644,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 59087
+    }
+  }
+}

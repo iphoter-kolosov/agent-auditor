@@ -1,0 +1,18 @@
+{
+  "model": "subq-savant-1.4",
+  "pack_sha256": "49fb425de721800109d432aec7261fe1e639aa7c0848420058ff8600e6857db1",
+  "question_sha256": "f7958e0e838603485782b104314d11bd99f923b65797f3c21f9a1c938a4c3b6e",
+  "date": "2026-12-12T14:45:22+01:00",
+  "usage": {
+    "prompt_tokens": 442974,
+    "completion_tokens": 37613,
+    "total_tokens": 480587,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 29858
+    }
+  },
+  "answer_sha256": "72ca62143188450552dc90ed088af7f345bfdd00d250b9290ada2e03de85c2bf"
+}

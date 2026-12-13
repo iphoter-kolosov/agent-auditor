@@ -1,0 +1,5 @@
+date,attempt,idea,metric,before,after,kept
+2026-12-12,v1,first query: 8-15 error types with examples (204 runs),verified quotes,-,24/27,yes
+2026-12-12,v2,same corpus; types >=10 runs and a full id list,verified quotes,24/27,21/24 (87.5%),yes
+2026-12-12,twins1,twin pairs: 45 tasks x frontier models (90 runs; success vs fail of the same task),verified quotes / max success-vs-fail gap per type,21/24 / 20pp,26/26 (100%) / 11pp,yes (types barely separate the groups)
+2026-12-12,twins2,ask for the point of divergence inside each pair,verified quotes,26/26,55/62 (88.7%): 8 divergence types,yes
